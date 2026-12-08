@@ -62,6 +62,16 @@ class GradesK2(QWidget):
         self.k_input.setRange(1, 9)
         self.k_input.setValue(1)
         controls.addWidget(self.k_input)
+        self.counting_button = QPushButton("Basic Counting (1–10)")
+        self.counting_button.setStyleSheet(
+          "background-color: #2563eb;"
+          "color: white;"
+          "font-size: 14px;"
+          "font-weight: bold;"
+          "padding: 10px;"
+          "border-radius: 8px;"
+        )
+        controls.addWidget(self.counting_button)
 
         self.start_button = QPushButton("Start")
         self.start_button.setStyleSheet(
@@ -117,6 +127,7 @@ class GradesK2(QWidget):
         layout.addWidget(self.status)
 
         self.start_button.clicked.connect(self.start)
+        self.counting_button.clicked.connect(self.start_basic_counting)
         self.pause_button.clicked.connect(self.pause)
         self.reset_button.clicked.connect(self.reset)
 
@@ -218,7 +229,10 @@ class GradesK2(QWidget):
             self.feedback_label.setStyleSheet(
                 "color: red; font-weight: bold; font-size: 14px;"
             )
-
+    def start_basic_counting(self):
+        self.reset()
+        self.k_input.setValue(1)
+        self.start()
     def start(self):
         # Restart after all ten stacks are completed.
         if self.current_stack >= 10:
